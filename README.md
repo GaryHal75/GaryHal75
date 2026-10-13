@@ -8,19 +8,19 @@ My current work explores agent orchestration, MCP-based service integration, Pyt
 
 ## SudoGary: An Intelligent Assistant with Connected Services
 
-SudoGary is a user-facing assistant designed to work with a growing set of specialized services. **ChatCentralCore** coordinates conversation and routes requests; connected services provide capabilities in their own domains and return structured results for SudoGary to present.
+SudoGary is the user-facing assistant for a growing set of connected services. **ChatBotCentralCore** coordinates conversation and routes requests to services that own specialized data and operations. They return structured results for SudoGary to present, giving different capabilities a consistent assistant experience.
 
-The system separates the assistant experience from service-specific operations. Current connected capabilities span recipe search and document workflows, smart-home and device control, music collection data, and public Mixcloud metadata. Some integrations and multimodal processing paths are configuration-gated.
+The system brings together assistant orchestration, recipe and document workflows, music discovery and playback, smart-home and device control, and DJ collection data. Integrations use service APIs and MCP adapters where appropriate. Some multimodal processing paths are configuration-gated.
 
 ### SudoGary
 
-An authenticated assistant experience with text and voice interaction, animated avatars, and image and document workflows. SudoGary provides the user-facing experience for interacting with assistant capabilities and reviewing relevant results.
+An authenticated assistant experience with text and voice interaction, animated avatars, and image and document workflows. It provides the user-facing experience for interacting with assistant capabilities and reviewing relevant results.
 
 **Technologies:** Python, Flask, JavaScript, speech-to-text, text-to-speech, OpenAI APIs
 
 **Private — walkthrough available upon request**
 
-### ChatCentralCore
+### ChatBotCentralCore
 
 The orchestration layer between SudoGary and capability services. It handles conversation flow, request routing, streaming events, and bounded tool execution. Service adapters connect through HTTP APIs and MCP, allowing domain services to retain ownership of their data and operations.
 
@@ -30,7 +30,7 @@ The orchestration layer between SudoGary and capability services. It handles con
 
 ### Recipe Processor
 
-A recipe data service that ingests documents into structured records and exposes search and recipe workflows through an API and MCP adapter. It supports recipe retrieval, meal components, pairing suggestions, and grocery-list workflows.
+The recipe service used by SudoGary. It ingests recipe documents into structured records and exposes recipe search, retrieval, meal components, pairing suggestions, and grocery-list workflows through an API and MCP adapter.
 
 **Technologies:** Python, Flask, SQLite, FTS5, REST, MCP
 
@@ -38,41 +38,63 @@ A recipe data service that ingests documents into structured records and exposes
 
 ### Document Service
 
-A document and image service used in assistant workflows. It supports document inspection, image normalization, and staged recipe document creation and revision. Recipe changes can be reviewed before being saved and ingested into the recipe service.
+A document and image service used in assistant workflows. It supports document inspection, image normalization, and staged recipe document creation and revision. Recipe changes can be reviewed before being saved and ingested into Recipe Processor.
 
 **Technologies:** Python, Flask, DOCX, XLSX, PDF, image processing, REST
 
 **Private — walkthrough available upon request**
 
-### Recipe Chatbot — Earlier Standalone Prototype
+### Kitchen Control Center
 
-An earlier recipe exploration application that combines a Flask chat interface with PDF extraction, OpenAI embeddings, and FAISS semantic search. It demonstrates an initial approach to conversational recipe discovery; Recipe Processor represents a separate, service-oriented design.
+A local service that connects assistant requests to tablet and supported music-control workflows. It uses fresh device state and visible UI evidence to search and select results, with bounded controls for supported playback actions.
 
-**Technologies:** Python, Flask, OpenAI embeddings, FAISS, SQLite
+**Technologies:** Python, Flask, Android Debug Bridge, Home Assistant, MCP
 
-[View the public repository](https://github.com/GaryHal75/recipe-chatbot)
+**Private — walkthrough available upon request**
+
+### HomeAssistantPyCompanion Service
+
+Provides Home Assistant integration used by other services, including the tablet-control workflow. The project includes an earlier companion chat experience; SudoGary through ChatBotCentralCore is the intended assistant interface.
+
+**Technologies:** Python, Flask, Home Assistant, REST APIs, Whisper, Piper
+
+**Private — walkthrough available upon request**
+
+### Music Assistant Integration
+
+ChatBotCentralCore includes an adapter for Music Assistant capabilities such as music search, player and queue lookup, playback, and player controls. I did not identify a separate repository for the Music Assistant deployment in the account inventory.
+
+**Technologies:** Music Assistant API, HTTP, Python adapter in ChatBotCentralCore
+
+### MixcloudAssistant
+
+A read-only service that provides public DJ profile, show, and search metadata for music discovery through SudoGary.
+
+**Technologies:** Python, Flask, Gunicorn, REST, MCP integration
+
+**Private — walkthrough available upon request**
+
+### Third Deck — Mac Collection Producer
+
+The Mac-side component reads music-library and playlist metadata and sends structured collection snapshots to ThirdDeckService. It also coordinates analysis work with the Mac-side worker. The workflow observes source applications rather than writing to them.
+
+**Technologies:** Python, FastAPI, PostgreSQL, XML processing, REST
+
+**Private — walkthrough available upon request**
+
+### ThirdDeckService — Collection API
+
+The service-side component receives and stores Third Deck snapshots, serves collection and playlist data, and exposes analysis jobs to ChatBotCentralCore. Together, Third Deck and ThirdDeckService provide SudoGary with structured DJ collection data.
+
+**Technologies:** Python, REST, MCP, PostgreSQL or JSON snapshot storage
+
+**Private — walkthrough available upon request**
 
 ---
 
 ## Other Projects
 
 ### Systems Integration & IoT
-
-#### Kitchen Control Center
-
-A local service that connects assistant requests to tablet and music-control workflows. It uses fresh device state and visible UI evidence to search and select results, with bounded controls for supported playback actions.
-
-**Technologies:** Python, Flask, Android Debug Bridge, Home Assistant, MCP
-
-**Private — walkthrough available upon request**
-
-#### Home Assistant Python Companion
-
-A local-first smart-home integration project exploring voice workflows and Home Assistant control through Python services.
-
-**Technologies:** Python, Flask, Home Assistant, Whisper, Piper, REST APIs
-
-**Private — walkthrough available upon request**
 
 #### MQTT–CEC Home Assistant Integration
 
@@ -100,21 +122,13 @@ A software and hardware project combining an audio-reactive LED display with Pyt
 
 ### Software Applications & Developer Tools
 
-#### Third Deck
+#### Recipe Chatbot — Earlier Prototype
 
-A two-part DJ collection data system. A Mac-side collector reads music library and playlist metadata and sends structured snapshots to a separate service. That service exposes collection data and analysis jobs to ChatCentralCore. The workflow treats the source music applications as the write surfaces.
+An earlier standalone recipe chatbot that combines a Flask chat interface with PDF extraction, OpenAI embeddings, and FAISS semantic search. Its chatbot experience was left behind as recipe capabilities moved into the service-oriented Recipe Processor used by SudoGary. The repository remains available as a prototype.
 
-**Technologies:** Python, FastAPI, PostgreSQL, XML processing, REST, MCP
+**Technologies:** Python, Flask, OpenAI embeddings, FAISS, SQLite
 
-**Private — walkthrough available upon request**
-
-#### Mixcloud Metadata Service
-
-A read-only API service for retrieving public DJ profile, show, and search metadata for use by other applications.
-
-**Technologies:** Python, Flask, Gunicorn, REST, MCP integration
-
-**Private — walkthrough available upon request**
+[View the public repository](https://github.com/GaryHal75/recipe-chatbot)
 
 #### GarMarThello
 
