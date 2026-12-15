@@ -6,6 +6,9 @@ I’m a software developer and solutions architect with **14+ years of experienc
 
 My current work explores agent orchestration, MCP-based service integration, Python automation, multimodal interfaces, and emerging technologies.
 
+For the system map and the policy for keeping this portfolio aligned with its
+private service documentation, see [the SudoGary system overview](SYSTEM_OVERVIEW.md).
+
 ## SudoGary: An Intelligent Assistant with Connected Services
 
 SudoGary is the user-facing assistant for a growing set of connected services. **ChatBotCentralCore** coordinates conversation and routes requests to services that own specialized data and operations. They return structured results for SudoGary to present, giving different capabilities a consistent assistant experience.
@@ -86,9 +89,87 @@ The Mac-side component reads music-library and playlist metadata and sends struc
 
 The service-side component receives and stores Third Deck snapshots, serves collection and playlist data, and exposes analysis jobs to ChatBotCentralCore. Together, Third Deck and ThirdDeckService provide SudoGary with structured DJ collection data.
 
-**Technologies:** Python, REST, MCP, PostgreSQL or JSON snapshot storage
+**Technologies:** Python, REST, MCP, structured collection data
 
 **Private — walkthrough available upon request**
+
+### SudoGary Satellite Service
+
+A supervised satellite API and voice client that extends SudoGary to
+Kitchenberry. It uses the central assistant for conversation and tools, with
+device-specific audio handling kept at the satellite.
+
+**Technologies:** Python, Flask, Raspberry Pi, REST, Tailscale
+
+**Private — walkthrough available upon request**
+
+### SudoGary Voice Gateway
+
+A local wake-word and voice-session gateway for SudoGary. It captures user
+requests, manages short voice sessions, and returns synthesized responses;
+ChatBotCentralCore remains the conversational and tool-routing layer.
+
+**Technologies:** Python, Raspberry Pi, speech recognition, text-to-speech, systemd
+
+**Private — walkthrough available upon request**
+
+### Device Fleet Service
+
+A read-only device inventory and operating-system update preview for managed
+Raspberry Pi systems. Package installation and device changes are outside its
+current first phase.
+
+**Technologies:** Python, Linux, Raspberry Pi, Tailscale SSH, MCP
+
+**Private — walkthrough available upon request**
+
+### House Climate Service
+
+An observation-only home climate service that collects and reports temperature,
+humidity, thermostat, and weather history through Home Assistant. It does not
+control HVAC or other devices.
+
+**Technologies:** Python, Home Assistant, SQLite, REST, MCP
+
+**Private — walkthrough available upon request**
+
+### Visualizer Service
+
+A local audio-reactive visualizer for the SudoGary booth display, with bounded
+scenes and a service-owned control interface. It processes microphone levels
+for visuals without saving audio recordings.
+
+**Technologies:** Python, OpenGL, FFT, MQTT, Raspberry Pi
+
+**Private — walkthrough available upon request**
+
+### Wardrobe Service
+
+A local personal wardrobe service for measurement histories, fit preferences,
+measuring guidance, and sourced product comparisons. Profile data remains on
+the Fiveberry.
+
+**Technologies:** Python, Flask, JSON, REST, MCP
+
+**Private — walkthrough available upon request**
+
+### SudoGary Android Satellite
+
+A native Android client that provides local wake detection and voice interaction
+with the existing SudoGary service. Fiveberry retains transcription,
+conversation, tool routing, and speech synthesis.
+
+**Technologies:** Kotlin, Android, ONNX, HTTPS, Android Keystore
+
+**Private — walkthrough available upon request**
+
+### SudoGary Awareness — Proposed
+
+A proposed read-only awareness capability for combining bounded sensor and
+service observations into useful context. The architecture and sensing policy
+are being developed before implementation.
+
+**Status:** Proposed; no deployed service
 
 ---
 
